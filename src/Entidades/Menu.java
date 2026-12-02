@@ -21,19 +21,23 @@ public class Menu {
 			switch(opcao) {
 			case 1:
 				cadastraAluno(sc);
-				System.out.println("Cadastrado com sucesso!");
 			break;
 			case 2:
-				System.out.println("EM ANDAMENTO");
+				alteraDadoPorCpf(sc);
 			break;
 			case 3: 
 				excluiPorCpf(sc);
+			break;
 			case 4:
 				ga.mostraAlunos();
 			break;
 			case 5:
 				System.out.println("Volte sempre!");
+			break;
+			default:
+				System.out.println("Selecione uma das opções acima: ");
 			}
+			
 		} while (opcao != 5); 
 		
 	}
@@ -144,6 +148,7 @@ public class Menu {
 		int periodo = lerDuracao(sc);
 		Plano plano = new Plano(tp, periodo);
 		ga.cadastrarAluno(new Aluno(nome, sobrenome, idade, cpf, peso, plano));
+		System.out.println("Cadastrado com sucesso!");
 	}
 	
 	public void excluiPorCpf(Scanner sc) {
@@ -158,11 +163,69 @@ public class Menu {
 			String decisao = sc.nextLine();
 			if (decisao.equalsIgnoreCase("S")) {
 				ga.removerAluno(aluno);
+				System.out.println("Cadastro excluído com sucesso.");
 			} else {
 				System.out.println("Operação cancelada");
 			}
 		}
 		executaMenu();
 	}
+	
+	private void alteraDadoPorCpf(Scanner sc) {
+		System.out.println("Digite o CPF do aluno a ser alterado: ");
+		String cpf = sc.nextLine();
+		Aluno aluno = ga.buscaPorCpf(cpf);
+		int opcao = 0;
+		if (aluno == null) {
+			System.out.println("Aluno não encontrado.");
+		} else {
+			do {
+				System.out.println(aluno);
+				System.out.println(" (1) NOME\n (2) SOBRENOME\n (3) IDADE\n (4) PESO\n (5) Plano\n (6) SAIR");
+				System.out.println("Escolha o dado a ser alterado: ");
+				opcao = sc.nextInt();
+				sc.nextLine();
+				switch (opcao) {
+				case 1:
+					System.out.print("Digite o novo nome: ");
+					String nome = sc.nextLine();
+					aluno.setNome(nome);
+					System.out.println("Nome alterado!");
+				break;
+				case 2:
+					System.out.print("Digite o novo sobrenome: ");
+					String sobrenome = sc.nextLine();
+					aluno.setSobrenome(sobrenome);
+					System.out.println("Sobrenome alterado!");
+				break;
+				case 3:
+					System.out.print("Digite a nova idade: ");
+					int idade = sc.nextInt();
+					sc.nextLine();
+					aluno.setIdade(idade);
+					System.out.println("Idade alterada!");
+				break;
+				case 4:
+					System.out.print("Digite o novo peso: ");
+					double peso = sc.nextDouble();
+					sc.nextLine();
+					aluno.setPeso(peso);
+					System.out.println("Peso alterado!");
+				break;
+				case 5:
+					TipoPlano tp = lerTipoPlano(sc);
+					int periodo = lerDuracao(sc);
+					Plano plano = new Plano(tp, periodo);
+					aluno.setPlano(plano);
+					System.out.println("Plano alterado!");
+				break;
+				case 6:
+					System.out.println("Saindo...");
+				break;
+				default:
+					System.out.println("Digite uma das opções da tabela");
+				} 
+			} while(opcao != 6);
+		}
+	}
 }
-
