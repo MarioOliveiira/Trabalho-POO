@@ -2,7 +2,6 @@ package Entidades;
 
 public class Instrutor extends Pessoa implements Pagavel {
 	private Double salario;
-	
 
 	public Instrutor(String nome, String sobrenome, Integer idade, String cpf, Double salario) {
 		super(nome, sobrenome, idade, cpf);
@@ -21,8 +20,10 @@ public class Instrutor extends Pessoa implements Pagavel {
 	public Double calculaValorTotal() {
 		return salario;
 	}
-	
-	
-	
-	
+
+	@Override
+	public String toString() {
+		return super.toString() + " Salário: " + salario;
+	}
+
 }

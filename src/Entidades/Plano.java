@@ -1,12 +1,10 @@
 package Entidades;
 
 public class Plano {
-	
+
 	private TipoPlano tipo;
 	private Integer duracao;
 	private static final Double TAXA_MATRICULA = 50.0;
-	
-	
 
 	public Plano(TipoPlano tipo, Integer duracao) {
 		this.tipo = tipo;
@@ -17,20 +15,17 @@ public class Plano {
 		return tipo;
 	}
 
-
 	public Integer getDuracao() {
 		return duracao;
 	}
 
-
 	public Double getValorMensal() {
 		return tipo.getValorMensal();
 	}
-	
 
-	private Double calculoPorcentagemDesconto(){
-		
-		switch(duracao) {
+	private Double calculoPorcentagemDesconto() {
+
+		switch (duracao) {
 		case 1:
 			return 0.0;
 		case 3:
@@ -43,19 +38,17 @@ public class Plano {
 			throw new IllegalArgumentException("A duração é inválida");
 		}
 	}
-	
+
 	public Double calculaValorTotal() {
 		Double mensalidades = getValorMensal() * duracao;
 		Double comDesconto = mensalidades * (1 - calculoPorcentagemDesconto());
 		return comDesconto + TAXA_MATRICULA;
-		
-	}
 
+	}
 
 	@Override
 	public String toString() {
 		return tipo + "";
 	}
-	
-	
+
 }
